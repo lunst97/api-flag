@@ -82,9 +82,12 @@ get '/api/currencies' do
     response = Net::HTTP.get(uri)
     cb_data = JSON.parse(response)
     
+    # Динамически определяем базовый URL
+    base_url = "#{request.scheme}://#{request.host_with_port}"
+    
     result = cb_data['Valute'].map do |code, currency|
       flag_url = if FLAG_MAPPING[code]
-        "http://localhost:4567/flags/#{FLAG_MAPPING[code]}"
+        "#{base_url}/flags/#{FLAG_MAPPING[code]}"  # <- Вот это изменение!
       else
         nil
       end
